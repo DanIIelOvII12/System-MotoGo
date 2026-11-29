@@ -1,0 +1,28 @@
+{
+  "annotations": {
+    "changelogDate": "20231206135146"
+  },
+  "applications": ["MotoGO"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "nombre",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength", "required"],
+      "fieldValidateRulesMaxlength": "100"
+    }
+  ],
+  "name": "MarcaMoto",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "modeloMoto",
+      "otherEntityRelationshipName": "marcaMoto",
+      "relationshipName": "modeloMotos",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

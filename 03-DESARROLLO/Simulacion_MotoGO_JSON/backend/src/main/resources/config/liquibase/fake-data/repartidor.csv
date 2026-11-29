@@ -1,0 +1,3 @@
+id;num_licencia;fecha_expedicion_licencia;fecha_vencimiento_licencia;licencia_url;licencia_url_content_type;fecha_solicitud;fecha_aprobacion;estado;observacion;cliente_id
+1;epic;2023-12-05;2023-12-06;../fake-data/blob/hipster.png;image/png;2023-12-06;2023-12-06;INACTIVO;anxiously;1
+2;during zowie whoa;2023-12-05;2023-12-05;../fake-data/blob/hipster.png;image/png;2023-12-05;2023-12-06;ACTIVO;breastplate;2

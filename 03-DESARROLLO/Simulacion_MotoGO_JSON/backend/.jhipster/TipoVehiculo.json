@@ -1,0 +1,33 @@
+{
+  "annotations": {
+    "changelogDate": "20231206140046"
+  },
+  "applications": ["MotoGO"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "nomVehiculo",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength", "required"],
+      "fieldValidateRulesMaxlength": "50"
+    },
+    {
+      "fieldName": "activo",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "TipoVehiculo",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "vehiculo",
+      "otherEntityRelationshipName": "tipoVehiculo",
+      "relationshipName": "vehiculos",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

@@ -1,0 +1,30 @@
+{
+  "annotations": {
+    "changelogDate": "20231206135346"
+  },
+  "applications": ["MotoGO"],
+  "dto": "mapstruct",
+  "fields": [],
+  "name": "CompatibilidadProducto",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "producto",
+      "otherEntityRelationshipName": "compatibilidadProductos",
+      "relationshipName": "producto",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "modeloMoto",
+      "otherEntityRelationshipName": "compatibilidadProductos",
+      "relationshipName": "modeloMoto",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}
