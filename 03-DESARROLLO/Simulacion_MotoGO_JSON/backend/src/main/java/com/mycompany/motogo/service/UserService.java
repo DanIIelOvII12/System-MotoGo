@@ -64,6 +64,7 @@ public class UserService {
                 user.setPassword(passwordEncoder.encode(newPassword));
                 user.setResetKey(null);
                 user.setResetDate(null);
+                userRepository.save(user);
                 return user;
             });
     }
