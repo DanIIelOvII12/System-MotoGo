@@ -39,7 +39,7 @@
                 <constraints nullable="false" unique="true" uniqueConstraintName="uk_cliente_user_id" />
             </column>
             <column name="tipo_documento_id" type="bigint">
-                <constraints nullable="false" unique="true" uniqueConstraintName="uk_tip_documento"/>
+                <constraints nullable="false" unique="false" />
             </column>
             <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
         </createTable>

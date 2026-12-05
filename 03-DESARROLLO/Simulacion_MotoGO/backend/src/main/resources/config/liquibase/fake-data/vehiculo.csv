@@ -1,11 +1,5 @@
 id;placa;marca;modelo;color;anio;tarjeta_propiedad_url;tarjeta_propiedad_url_content_type;soat_vencimiento;mecanico_vencimiento;activo;fecha_registro;repartidor_id;tipo_vehiculo_id
-1;KLM45G;Yamaha;FZ 2.0 150;Negro;2023;../fake-data/blob/hipster.png;image/png;2027-05-14;2027-05-14;true;2026-11-10;1;1
-2;PQR89E;Bajaj;Boxer CT100;Azul;2022;../fake-data/blob/hipster.png;image/png;2027-03-22;2027-03-22;true;2026-11-12;2;2
-3;TUV12H;Honda;CB 125F;Rojo;2024;../fake-data/blob/hipster.png;image/png;2027-08-19;2027-08-19;true;2026-11-15;1;3
-4;XYZ34F;AKT;NKD 125;Blanco;2023;../fake-data/blob/hipster.png;image/png;2027-04-10;2027-04-10;true;2026-11-18;1;4
-5;BCD67D;Suzuki;GN 125;Negro;2021;../fake-data/blob/hipster.png;image/png;2027-02-28;2027-02-28;true;2026-11-20;1;5
-6;FGH90G;TVS;Apache RTR 160;Gris;2023;../fake-data/blob/hipster.png;image/png;2027-06-30;2027-06-30;false;2026-11-21;1;6
-7;JKL23E;Hero;Eco Deluxe 100;Rojo;2022;../fake-data/blob/hipster.png;image/png;2027-07-11;2027-07-11;true;2026-11-23;2;7
-8;MNO56H;Yamaha;NMAX 155;Gris;2024;../fake-data/blob/hipster.png;image/png;2027-09-05;2027-09-05;true;2026-11-25;1;8
-9;QRS78F;Auteco;Victory One 110;Negro;2020;../fake-data/blob/hipster.png;image/png;2026-10-15;2026-10-15;false;2026-11-28;1;9
-10;WXY01D;Honda;XR 150L;Blanco;2023;../fake-data/blob/hipster.png;image/png;2027-10-12;2027-10-12;true;2026-12-01;2;10
+1;KLM45F;Yamaha;FZ 2.0;Negro Mate;2023;../fake-data/blob/hipster.png;image/png;2027-05-15;2027-05-15;true;2026-11-01;1;5
+2;PQR89G;Bajaj;Boxer CT100;Azul;2022;../fake-data/blob/hipster.png;image/png;2027-06-20;2027-06-20;true;2026-11-03;2;1
+3;XYZ12E;Honda;CB 125F;Rojo;2024;../fake-data/blob/hipster.png;image/png;2027-08-10;2027-08-10;true;2026-11-05;3;1
+4;ABC78D;AKT;NKD 125;Negro;2021;../fake-data/blob/hipster.png;image/png;2027-03-12;2027-03-12;false;2026-11-08;4;1
