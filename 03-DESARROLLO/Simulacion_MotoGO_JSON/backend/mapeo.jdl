@@ -1,0 +1,299 @@
+application{
+    config{
+        baseName MotoGO
+        applicationType monolith
+        packageName com.mycompany.motogo
+        authenticationType jwt
+        databaseType sql
+        devDatabaseType postgresql
+        prodDatabaseType postgresql
+        cacheProvider no
+        buildTool maven
+        clientFramework react
+        enableTranslation false
+        nativeLanguage es
+        languages [es]
+        websocket false
+        testFrameworks [cucumber]
+        //entitySuffix
+        jhiPrefix project
+        reactive false
+        serverPort 8080
+        searchEngine false
+        clientTheme cyborg
+        clientThemeVariant primary
+      	}
+        entities *
+  }
+dto * with mapstruct
+service * with serviceImpl //si dejo esta linea le crea interfaces a los services
+paginate * with pagination
+//search * with elasticsearch
+
+enum Estado {
+	ACTIVO,
+    INACTIVO
+}
+
+enum EstadoPAGO{
+	APROBADO,
+    PENDIENTE,
+    RECHAZADO,
+    CANCELADO,
+    REEMBOLSADO
+}
+
+entity TipoDocumento {
+	nombre String maxlength(50) required
+    abreviatura String maxlength(10) required
+    estado Estado required
+}
+
+entity Repartidor {
+	numLicencia String maxlength(30) required
+    fechaExpedicionLicencia LocalDate required
+    fechaVencimientoLicencia LocalDate required
+    licenciaUrl ImageBlob required
+    fechaSolicitud LocalDate 
+    fechaAprobacion LocalDate
+    estado Estado required
+    observacion String
+}
+
+entity Cliente {
+	numeroDocumento String maxlength(30) required
+	nombres String maxlength(100) required
+	apellidos String maxlength(100) required
+	telefono String maxlength(20) required
+    fotoPerfil ImageBlob
+    activo Boolean required
+}
+
+entity Direccion {
+	tipoLugar String maxlength(100) required
+    direccion String maxlength(100) required
+    barrio String maxlength(50) required
+    codigoPostal String maxlength(20) 
+    info String maxlength(255)
+    fechaRegistro LocalDate
+}
+
+entity Tienda {
+	nomTienda String maxlength(500) required
+    nit String maxlength(30) required
+    descripcion String 
+    logoUrl ImageBlob
+    telTienda String maxlength(20) required
+    correoTienda String maxlength(100) required
+    direccionTienda String maxlength(255) required
+    ciudadTienda String maxlength(100) required
+    departamentoTienda String maxlength(100) required
+    fechaSolicitud LocalDate
+    estado Estado required
+}
+
+entity CategoriaEspecifica {
+	nombre String maxlength(100) required
+    descripcion String maxlength(255) 
+    activo Boolean required
+}
+
+entity TiendaProducto {
+	precio BigDecimal required
+    stock Integer required
+    garantiaDias Integer
+    estado Estado required 
+    fechaPublicacion LocalDate
+    fechaActualizacion LocalDate
+   
+}
+
+entity Producto {
+	nombre String maxlength(150) required
+    referencia String maxlength(100) required
+    marca String maxlength(100) required
+    descripcion String
+}
+
+entity CategoriaProducto {
+	nombre String maxlength(100) required
+    descripcion String maxlength(255) 
+    estado Estado required
+    fechaCreacion LocalDate
+}
+
+entity MarcaMoto {
+	nombre String maxlength(100) required
+}
+
+entity ModeloMoto {
+	nombreModelo String maxlength(100) required
+    cilindraje Integer required
+}
+
+entity CompatibilidadProducto {
+
+}
+
+entity TiendaCategoria {
+
+}
+
+entity Pedido {
+	fechaRegistro LocalDate required
+    estado Estado required
+}
+
+entity Factura {
+	numFactura String maxlength(50) required
+    fechaEmision LocalDate required
+    subtotal BigDecimal required
+    impuestos BigDecimal
+    costoEnvio BigDecimal
+    total BigDecimal required
+    urlPdf ImageBlob
+}
+
+entity MetodoPago {
+	nombre String maxlength(100) required
+}
+
+entity Pago {
+	referenciaPago String maxlength(100) required 
+    valorPagado BigDecimal required
+    fechaPago LocalDate required
+    estadoPago EstadoPAGO required
+    observaciones String
+}
+
+entity Vehiculo {
+	placa String maxlength(100) required
+    marca String maxlength(50) required
+    modelo String maxlength(50) required
+    color String maxlength(30) required
+    anio Integer
+    tarjetaPropiedadUrl ImageBlob required
+    soatVencimiento LocalDate
+    mecanicoVencimiento LocalDate
+    activo Boolean required
+    fechaRegistro LocalDate
+}
+
+entity TipoVehiculo {
+	nomVehiculo String maxlength(50) required
+    activo Boolean required
+}
+
+entity Carrito {
+	fechaActualizacion LocalDate
+}
+
+entity CarritoDetalle {
+	cantidad Integer required
+    precioUnitario BigDecimal required
+    subtotal BigDecimal required
+    fechaAgregado LocalDate
+}
+
+entity Ciudad {
+	nombreCiudad String maxlength(100) required
+}
+
+entity Departamento {
+	nombreDepartamento String maxlength(50) required
+    capital String maxlength(50)
+}
+
+
+//RELACIONES UNO A UNO
+relationship OneToOne {
+	Cliente{user(login) required} to User with builtInEntity
+}
+
+relationship OneToOne {
+	Repartidor{cliente(numeroDocumento) required} to Cliente{repartidor}
+    Carrito{cliente(numeroDocumento) required} to Cliente{carrito}
+}
+
+relationship OneToOne{
+	Factura{pedido(estado) required} to Pedido{factura}
+}
+
+relationship OneToOne{
+	Pago{pedido(estado) required} to Pedido{pago}
+}
+
+
+
+
+//RELACIONES UNO A MUCHOS
+relationship OneToMany {
+	TipoDocumento{clientes} to Cliente{tipoDocumento(nombre) required}
+}
+
+relationship OneToMany {
+	Cliente{direcciones} to Direccion{cliente(numeroDocumento) required}
+    Cliente{tiendas} to Tienda{cliente(numeroDocumento) required}
+    Cliente{pedidos} to Pedido{cliente(numeroDocumento) required}
+}
+
+relationship OneToMany {
+	Repartidor{vehiculos} to Vehiculo{repartidor(numLicencia) required}
+}
+
+relationship OneToMany {
+	TipoVehiculo{vehiculos} to Vehiculo{tipoVehiculo(nomVehiculo) required}
+}
+
+relationship OneToMany {
+	Direccion{pedidos} to Pedido{direccion(direccion) required}
+}
+
+relationship OneToMany {
+	Departamento{ciudades} to Ciudad{departamento(nombreDepartamento) required}
+    Ciudad{direcciones} to Direccion{ciudad(nombreCiudad) required}
+}
+
+relationship OneToMany {
+	Tienda{tiendaProductos} to TiendaProducto{tienda(nomTienda) required}
+    Tienda{tiendaCategorias} to TiendaCategoria{tienda required}
+}
+
+relationship OneToMany {
+	TiendaProducto{carritoDetalles} to CarritoDetalle{tiendaProducto required}
+}
+
+relationship OneToMany {
+	Producto{compatibilidadProductos} to CompatibilidadProducto{producto required}
+    Producto{tiendaProductos} to TiendaProducto{producto(nombre) required}
+}
+
+relationship OneToMany {
+	CategoriaProducto{tiendaCategorias} to TiendaCategoria{categoriaProducto required}
+    CategoriaProducto{categoriaEspecificas} to CategoriaEspecifica{categoriaProducto(nombre) required}
+}
+
+relationship OneToMany {
+	CategoriaEspecifica{productos} to Producto{categoriaEspecifica(nombre) required}
+}
+
+relationship OneToMany {
+	MarcaMoto{modeloMotos} to ModeloMoto{marcaMoto(nombre) required}
+}
+
+relationship OneToMany {
+	ModeloMoto{compatibilidadProductos} to CompatibilidadProducto{modeloMoto required}
+}
+
+relationship OneToMany {
+	MetodoPago{pagos} to Pago{metodoPago(nombre) required}
+}
+
+relationship OneToMany {
+	Carrito{carritoDetalles} to CarritoDetalle{carrito required}
+}
+
+relationship OneToMany {
+	CarritoDetalle{pedidos} to Pedido{carritoDetalle(subtotal) required}
+
+}
