@@ -1,6 +1,7 @@
 package com.mycompany.motogo.web.rest;
 
 import com.mycompany.motogo.repository.CarritoDetalleRepository;
+import com.mycompany.motogo.security.AuthoritiesConstants;
 import com.mycompany.motogo.service.CarritoDetalleService;
 import com.mycompany.motogo.service.dto.CarritoDetalleDTO;
 import com.mycompany.motogo.web.rest.errors.BadRequestAlertException;
@@ -18,6 +19,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -55,6 +57,7 @@ public class CarritoDetalleResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.USER + "\" , \"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<CarritoDetalleDTO> createCarritoDetalle(@Valid @RequestBody CarritoDetalleDTO carritoDetalleDTO)
         throws URISyntaxException {
         LOG.debug("REST request to save CarritoDetalle : {}", carritoDetalleDTO);
@@ -78,6 +81,7 @@ public class CarritoDetalleResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.USER + "\" , \"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<CarritoDetalleDTO> updateCarritoDetalle(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody CarritoDetalleDTO carritoDetalleDTO
@@ -112,6 +116,7 @@ public class CarritoDetalleResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.USER + "\" , \"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<CarritoDetalleDTO> partialUpdateCarritoDetalle(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody CarritoDetalleDTO carritoDetalleDTO
@@ -143,6 +148,7 @@ public class CarritoDetalleResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Carrito Detalles in body.
      */
     @GetMapping("")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.USER + "\" , \"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<List<CarritoDetalleDTO>> getAllCarritoDetalles(
         @org.springdoc.core.annotations.ParameterObject Pageable pageable
     ) {

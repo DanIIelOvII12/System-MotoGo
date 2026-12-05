@@ -1,3 +1,11 @@
 id;numero_documento;nombres;apellidos;telefono;foto_perfil;foto_perfil_content_type;activo;user_id;tipo_documento_id
-1;programme;smuggle;from treble brr;little oof gosh;../fake-data/blob/hipster.png;image/png;true;1;1
-2;section even;extremely ditch;catalog;spice loosely how;../fake-data/blob/hipster.png;image/png;true;2;2
+1;1024589632;Andrés Felipe;Gómez Ramírez;3104589210;../fake-data/blob/hipster.png;image/png;true;1;1
+2;1018456987;Laura Valentina;Rodríguez Castro;3147852369;../fake-data/blob/hipster.png;image/png;true;2;1
+3;1032478512;Carlos Alberto;Martínez López;3165239874;../fake-data/blob/hipster.png;image/png;true;1;1
+4;52896321;Diana Carolina;Fernández Ortiz;3209874561;../fake-data/blob/hipster.png;image/png;true;2;1
+5;1015789456;Juan Sebastián;Moreno Vargas;3006547892;../fake-data/blob/hipster.png;image/png;true;1;1
+6;1026987412;Paula Andrea;Hernández Silva;3153216549;../fake-data/blob/hipster.png;image/png;true;2;1
+7;45896321;Miguel Ángel;Torres Mendoza;3118529637;../fake-data/blob/hipster.png;image/png;true;1;2
+8;1022147852;Camila Andrea;Rojas Navarro;3187412589;../fake-data/blob/hipster.png;image/png;true;2;1
+9;1031963258;Santiago;Pérez Quintero;3139638524;../fake-data/blob/hipster.png;image/png;true;1;1
+10;80147258;Jorge Enrique;Castro Delgado;3014567890;../fake-data/blob/hipster.png;image/png;true;2;1
