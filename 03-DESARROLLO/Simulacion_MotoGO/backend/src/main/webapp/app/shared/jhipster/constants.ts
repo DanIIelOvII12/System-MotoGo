@@ -7,4 +7,6 @@ export const AUTHENTICATION_TOKEN_KEY = 'project-authenticationToken';
 export enum Authority {
   ADMIN = 'ROLE_ADMIN',
   USER = 'ROLE_USER',
+  REPARTIDOR = 'ROLE_REPARTIDOR',
+  TIENDA = 'ROLE_TIENDA',
 }

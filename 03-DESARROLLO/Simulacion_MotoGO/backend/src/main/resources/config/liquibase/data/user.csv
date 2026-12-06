@@ -1,5 +1,5 @@
-id;login;password_hash;first_name;last_name;email;image_url;activated;lang_key;created_by;last_modified_by
-1;admin;$2a$10$gSAhZrxMllrbgj/kkK9UceBPpChGWJA7SYIb1Mqo.n5aNLq1/oRrC;Administrator;Administrator;admin@localhost;;true;es;system;system
-2;user;$2a$10$VEjxo0jq2YG9Rbk2HmX9S.k1uZBGYUHdUcid3g/vfiEl7lwWgOH/K;User;User;user@localhost;;true;es;system;system
-3;repartidor;$2a$10$IEhg3JFIivai0g2HjUBhg.LqzDB30ecImIrpyklsf.gIlBPtQpcsG;Repartidor;Repartidor;repartidor@gmail.com;;true;es;system;system
-4;tienda;$2a$10$eKSC4M0nzl6V3/AmlLt.N.RtCbJ6BMZx4WKOOjmDkzfAqDSXnO6Aq;Tienda;Tienda;tienda@gmail.com;;true;es;system;system
+id;login;password_hash;email;image_url;activated;lang_key;created_by;last_modified_by
+1;admin;$2a$10$gSAhZrxMllrbgj/kkK9UceBPpChGWJA7SYIb1Mqo.n5aNLq1/oRrC;admin@localhost;;true;es;system;system
+2;user;$2a$10$VEjxo0jq2YG9Rbk2HmX9S.k1uZBGYUHdUcid3g/vfiEl7lwWgOH/K;user@localhost;;true;es;system;system
+3;repartidor;$2a$10$IEhg3JFIivai0g2HjUBhg.LqzDB30ecImIrpyklsf.gIlBPtQpcsG;repartidor@gmail.com;;true;es;system;system
+4;tienda;$2a$10$eKSC4M0nzl6V3/AmlLt.N.RtCbJ6BMZx4WKOOjmDkzfAqDSXnO6Aq;tienda@gmail.com;;true;es;system;system
