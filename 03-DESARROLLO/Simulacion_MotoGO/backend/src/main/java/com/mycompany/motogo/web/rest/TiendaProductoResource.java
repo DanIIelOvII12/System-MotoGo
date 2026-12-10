@@ -1,6 +1,7 @@
 package com.mycompany.motogo.web.rest;
 
 import com.mycompany.motogo.repository.TiendaProductoRepository;
+import com.mycompany.motogo.security.AuthoritiesConstants;
 import com.mycompany.motogo.service.TiendaProductoService;
 import com.mycompany.motogo.service.dto.TiendaProductoDTO;
 import com.mycompany.motogo.web.rest.errors.BadRequestAlertException;
@@ -18,6 +19,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -55,6 +57,7 @@ public class TiendaProductoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.TIENDA + "\")")
     public ResponseEntity<TiendaProductoDTO> createTiendaProducto(@Valid @RequestBody TiendaProductoDTO tiendaProductoDTO)
         throws URISyntaxException {
         LOG.debug("REST request to save TiendaProducto : {}", tiendaProductoDTO);
@@ -78,6 +81,7 @@ public class TiendaProductoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.TIENDA + "\")")
     public ResponseEntity<TiendaProductoDTO> updateTiendaProducto(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody TiendaProductoDTO tiendaProductoDTO
@@ -112,6 +116,7 @@ public class TiendaProductoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.TIENDA + "\")")
     public ResponseEntity<TiendaProductoDTO> partialUpdateTiendaProducto(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody TiendaProductoDTO tiendaProductoDTO
@@ -144,6 +149,7 @@ public class TiendaProductoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Tienda Productos in body.
      */
     @GetMapping("")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.TIENDA + "\" , \"" + AuthoritiesConstants.USER + "\")")
     public ResponseEntity<List<TiendaProductoDTO>> getAllTiendaProductos(
         @org.springdoc.core.annotations.ParameterObject Pageable pageable,
         @RequestParam(name = "eagerload", required = false, defaultValue = "true") boolean eagerload
@@ -166,6 +172,7 @@ public class TiendaProductoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the tiendaProductoDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.TIENDA + "\" , \"" + AuthoritiesConstants.USER + "\")")
     public ResponseEntity<TiendaProductoDTO> getTiendaProducto(@PathVariable("id") Long id) {
         LOG.debug("REST request to get TiendaProducto : {}", id);
         Optional<TiendaProductoDTO> tiendaProductoDTO = tiendaProductoService.findOne(id);
@@ -179,6 +186,7 @@ public class TiendaProductoResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.TIENDA + "\")")
     public ResponseEntity<Void> deleteTiendaProducto(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete TiendaProducto : {}", id);
         tiendaProductoService.delete(id);
