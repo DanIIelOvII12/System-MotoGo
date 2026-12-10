@@ -81,7 +81,7 @@ public class TipoDocumentoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
-    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.USER + "\" , \"" + AuthoritiesConstants.REPARTIDOR + "\" , \"" + AuthoritiesConstants.TIENDA + "\")")
     public ResponseEntity<TipoDocumentoDTO> updateTipoDocumento(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody TipoDocumentoDTO tipoDocumentoDTO
@@ -148,7 +148,7 @@ public class TipoDocumentoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Tipo Documentos in body.
      */
     @GetMapping("")
-    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.USER + "\" , \"" + AuthoritiesConstants.REPARTIDOR + "\" , \"" + AuthoritiesConstants.TIENDA + "\")")
     public ResponseEntity<List<TipoDocumentoDTO>> getAllTipoDocumentos(@org.springdoc.core.annotations.ParameterObject Pageable pageable) {
         LOG.debug("REST request to get a page of TipoDocumentos");
         Page<TipoDocumentoDTO> page = tipoDocumentoService.findAll(pageable);
