@@ -148,7 +148,7 @@ public class TipoDocumentoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Tipo Documentos in body.
      */
     @GetMapping("")
-    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<List<TipoDocumentoDTO>> getAllTipoDocumentos(@org.springdoc.core.annotations.ParameterObject Pageable pageable) {
         LOG.debug("REST request to get a page of TipoDocumentos");
         Page<TipoDocumentoDTO> page = tipoDocumentoService.findAll(pageable);
