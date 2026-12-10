@@ -163,7 +163,7 @@ public class TipoDocumentoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the tipoDocumentoDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<TipoDocumentoDTO> getTipoDocumento(@PathVariable("id") Long id) {
         LOG.debug("REST request to get TipoDocumento : {}", id);
         Optional<TipoDocumentoDTO> tipoDocumentoDTO = tipoDocumentoService.findOne(id);
@@ -177,7 +177,7 @@ public class TipoDocumentoResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<Void> deleteTipoDocumento(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete TipoDocumento : {}", id);
         tipoDocumentoService.delete(id);
