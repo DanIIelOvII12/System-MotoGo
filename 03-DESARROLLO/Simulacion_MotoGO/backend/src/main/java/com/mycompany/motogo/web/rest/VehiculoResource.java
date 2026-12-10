@@ -57,7 +57,7 @@ public class VehiculoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
-    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.REPARTIDOR + "\")")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.REPARTIDOR + "\")")
     public ResponseEntity<VehiculoDTO> createVehiculo(@Valid @RequestBody VehiculoDTO vehiculoDTO) throws URISyntaxException {
         LOG.debug("REST request to save Vehiculo : {}", vehiculoDTO);
         if (vehiculoDTO.getId() != null) {
@@ -80,7 +80,7 @@ public class VehiculoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
-    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.REPARTIDOR + "\")")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.REPARTIDOR + "\")")
     public ResponseEntity<VehiculoDTO> updateVehiculo(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody VehiculoDTO vehiculoDTO
@@ -115,7 +115,7 @@ public class VehiculoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
-    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.REPARTIDOR + "\")")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.REPARTIDOR + "\")")
     public ResponseEntity<VehiculoDTO> partialUpdateVehiculo(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody VehiculoDTO vehiculoDTO
@@ -185,7 +185,7 @@ public class VehiculoResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.REPARTIDOR + "\")")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.REPARTIDOR + "\")")
     public ResponseEntity<Void> deleteVehiculo(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete Vehiculo : {}", id);
         vehiculoService.delete(id);
