@@ -1,6 +1,7 @@
 package com.mycompany.motogo.web.rest;
 
 import com.mycompany.motogo.repository.VehiculoRepository;
+import com.mycompany.motogo.security.AuthoritiesConstants;
 import com.mycompany.motogo.service.VehiculoService;
 import com.mycompany.motogo.service.dto.VehiculoDTO;
 import com.mycompany.motogo.web.rest.errors.BadRequestAlertException;
@@ -18,6 +19,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -55,6 +57,7 @@ public class VehiculoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.REPARTIDOR + "\")")
     public ResponseEntity<VehiculoDTO> createVehiculo(@Valid @RequestBody VehiculoDTO vehiculoDTO) throws URISyntaxException {
         LOG.debug("REST request to save Vehiculo : {}", vehiculoDTO);
         if (vehiculoDTO.getId() != null) {
@@ -77,6 +80,7 @@ public class VehiculoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.REPARTIDOR + "\")")
     public ResponseEntity<VehiculoDTO> updateVehiculo(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody VehiculoDTO vehiculoDTO
@@ -111,6 +115,7 @@ public class VehiculoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.REPARTIDOR + "\")")
     public ResponseEntity<VehiculoDTO> partialUpdateVehiculo(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody VehiculoDTO vehiculoDTO
@@ -143,6 +148,7 @@ public class VehiculoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Vehiculos in body.
      */
     @GetMapping("")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<List<VehiculoDTO>> getAllVehiculos(
         @org.springdoc.core.annotations.ParameterObject Pageable pageable,
         @RequestParam(name = "eagerload", required = false, defaultValue = "true") boolean eagerload
@@ -165,6 +171,7 @@ public class VehiculoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the vehiculoDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<VehiculoDTO> getVehiculo(@PathVariable("id") Long id) {
         LOG.debug("REST request to get Vehiculo : {}", id);
         Optional<VehiculoDTO> vehiculoDTO = vehiculoService.findOne(id);
@@ -178,6 +185,7 @@ public class VehiculoResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.REPARTIDOR + "\")")
     public ResponseEntity<Void> deleteVehiculo(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete Vehiculo : {}", id);
         vehiculoService.delete(id);
