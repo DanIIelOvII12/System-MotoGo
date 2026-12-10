@@ -1,6 +1,7 @@
 package com.mycompany.motogo.web.rest;
 
 import com.mycompany.motogo.repository.TiendaRepository;
+import com.mycompany.motogo.security.AuthoritiesConstants;
 import com.mycompany.motogo.service.TiendaService;
 import com.mycompany.motogo.service.dto.TiendaDTO;
 import com.mycompany.motogo.web.rest.errors.BadRequestAlertException;
@@ -18,6 +19,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -55,6 +57,7 @@ public class TiendaResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.TIENDA + "\")")
     public ResponseEntity<TiendaDTO> createTienda(@Valid @RequestBody TiendaDTO tiendaDTO) throws URISyntaxException {
         LOG.debug("REST request to save Tienda : {}", tiendaDTO);
         if (tiendaDTO.getId() != null) {
@@ -77,6 +80,7 @@ public class TiendaResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.TIENDA + "\")")
     public ResponseEntity<TiendaDTO> updateTienda(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody TiendaDTO tiendaDTO
@@ -111,6 +115,7 @@ public class TiendaResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.TIENDA + "\")")
     public ResponseEntity<TiendaDTO> partialUpdateTienda(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody TiendaDTO tiendaDTO
@@ -143,6 +148,7 @@ public class TiendaResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Tiendas in body.
      */
     @GetMapping("")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.TIENDA + "\")")
     public ResponseEntity<List<TiendaDTO>> getAllTiendas(
         @org.springdoc.core.annotations.ParameterObject Pageable pageable,
         @RequestParam(name = "eagerload", required = false, defaultValue = "true") boolean eagerload
@@ -165,6 +171,7 @@ public class TiendaResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the tiendaDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.TIENDA + "\")")
     public ResponseEntity<TiendaDTO> getTienda(@PathVariable("id") Long id) {
         LOG.debug("REST request to get Tienda : {}", id);
         Optional<TiendaDTO> tiendaDTO = tiendaService.findOne(id);
@@ -178,6 +185,7 @@ public class TiendaResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.TIENDA + "\")")
     public ResponseEntity<Void> deleteTienda(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete Tienda : {}", id);
         tiendaService.delete(id);
