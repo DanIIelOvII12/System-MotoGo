@@ -148,7 +148,7 @@ public class TipoVehiculoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Tipo Vehiculos in body.
      */
     @GetMapping("")
-    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.REPARTIDOR + "\")")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.REPARTIDOR + "\")")
     public ResponseEntity<List<TipoVehiculoDTO>> getAllTipoVehiculos(@org.springdoc.core.annotations.ParameterObject Pageable pageable) {
         LOG.debug("REST request to get a page of TipoVehiculos");
         Page<TipoVehiculoDTO> page = tipoVehiculoService.findAll(pageable);
@@ -163,7 +163,7 @@ public class TipoVehiculoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the tipoVehiculoDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
-    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.REPARTIDOR + "\")")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.REPARTIDOR + "\")")
     public ResponseEntity<TipoVehiculoDTO> getTipoVehiculo(@PathVariable("id") Long id) {
         LOG.debug("REST request to get TipoVehiculo : {}", id);
         Optional<TipoVehiculoDTO> tipoVehiculoDTO = tipoVehiculoService.findOne(id);
