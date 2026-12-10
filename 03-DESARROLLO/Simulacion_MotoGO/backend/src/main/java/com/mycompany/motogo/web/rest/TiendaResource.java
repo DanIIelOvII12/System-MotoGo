@@ -148,7 +148,7 @@ public class TiendaResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Tiendas in body.
      */
     @GetMapping("")
-    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.TIENDA + "\")")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<List<TiendaDTO>> getAllTiendas(
         @org.springdoc.core.annotations.ParameterObject Pageable pageable,
         @RequestParam(name = "eagerload", required = false, defaultValue = "true") boolean eagerload
@@ -171,7 +171,7 @@ public class TiendaResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the tiendaDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.TIENDA + "\")")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<TiendaDTO> getTienda(@PathVariable("id") Long id) {
         LOG.debug("REST request to get Tienda : {}", id);
         Optional<TiendaDTO> tiendaDTO = tiendaService.findOne(id);
