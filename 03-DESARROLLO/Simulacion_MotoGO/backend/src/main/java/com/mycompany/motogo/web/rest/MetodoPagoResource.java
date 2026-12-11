@@ -1,6 +1,7 @@
 package com.mycompany.motogo.web.rest;
 
 import com.mycompany.motogo.repository.MetodoPagoRepository;
+import com.mycompany.motogo.security.AuthoritiesConstants;
 import com.mycompany.motogo.service.MetodoPagoService;
 import com.mycompany.motogo.service.dto.MetodoPagoDTO;
 import com.mycompany.motogo.web.rest.errors.BadRequestAlertException;
@@ -18,6 +19,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -55,6 +57,7 @@ public class MetodoPagoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<MetodoPagoDTO> createMetodoPago(@Valid @RequestBody MetodoPagoDTO metodoPagoDTO) throws URISyntaxException {
         LOG.debug("REST request to save MetodoPago : {}", metodoPagoDTO);
         if (metodoPagoDTO.getId() != null) {
@@ -77,6 +80,7 @@ public class MetodoPagoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<MetodoPagoDTO> updateMetodoPago(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody MetodoPagoDTO metodoPagoDTO
@@ -111,6 +115,7 @@ public class MetodoPagoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<MetodoPagoDTO> partialUpdateMetodoPago(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody MetodoPagoDTO metodoPagoDTO
@@ -142,6 +147,7 @@ public class MetodoPagoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Metodo Pagos in body.
      */
     @GetMapping("")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<List<MetodoPagoDTO>> getAllMetodoPagos(@org.springdoc.core.annotations.ParameterObject Pageable pageable) {
         LOG.debug("REST request to get a page of MetodoPagos");
         Page<MetodoPagoDTO> page = metodoPagoService.findAll(pageable);
@@ -156,6 +162,7 @@ public class MetodoPagoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the metodoPagoDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<MetodoPagoDTO> getMetodoPago(@PathVariable("id") Long id) {
         LOG.debug("REST request to get MetodoPago : {}", id);
         Optional<MetodoPagoDTO> metodoPagoDTO = metodoPagoService.findOne(id);
@@ -169,6 +176,7 @@ public class MetodoPagoResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<Void> deleteMetodoPago(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete MetodoPago : {}", id);
         metodoPagoService.delete(id);
