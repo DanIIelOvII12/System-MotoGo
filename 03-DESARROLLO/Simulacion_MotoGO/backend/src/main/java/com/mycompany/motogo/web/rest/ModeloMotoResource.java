@@ -1,6 +1,7 @@
 package com.mycompany.motogo.web.rest;
 
 import com.mycompany.motogo.repository.ModeloMotoRepository;
+import com.mycompany.motogo.security.AuthoritiesConstants;
 import com.mycompany.motogo.service.ModeloMotoService;
 import com.mycompany.motogo.service.dto.ModeloMotoDTO;
 import com.mycompany.motogo.web.rest.errors.BadRequestAlertException;
@@ -18,6 +19,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -55,6 +57,7 @@ public class ModeloMotoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.TIENDA + "\")")
     public ResponseEntity<ModeloMotoDTO> createModeloMoto(@Valid @RequestBody ModeloMotoDTO modeloMotoDTO) throws URISyntaxException {
         LOG.debug("REST request to save ModeloMoto : {}", modeloMotoDTO);
         if (modeloMotoDTO.getId() != null) {
@@ -77,6 +80,7 @@ public class ModeloMotoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.TIENDA + "\")")
     public ResponseEntity<ModeloMotoDTO> updateModeloMoto(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody ModeloMotoDTO modeloMotoDTO
@@ -111,6 +115,7 @@ public class ModeloMotoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.TIENDA + "\")")
     public ResponseEntity<ModeloMotoDTO> partialUpdateModeloMoto(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody ModeloMotoDTO modeloMotoDTO
@@ -143,6 +148,7 @@ public class ModeloMotoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Modelo Motos in body.
      */
     @GetMapping("")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.TIENDA + "\" , \"" + AuthoritiesConstants.USER + "\")")
     public ResponseEntity<List<ModeloMotoDTO>> getAllModeloMotos(
         @org.springdoc.core.annotations.ParameterObject Pageable pageable,
         @RequestParam(name = "eagerload", required = false, defaultValue = "true") boolean eagerload
@@ -165,6 +171,7 @@ public class ModeloMotoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the modeloMotoDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.TIENDA + "\" , \"" + AuthoritiesConstants.USER + "\")")
     public ResponseEntity<ModeloMotoDTO> getModeloMoto(@PathVariable("id") Long id) {
         LOG.debug("REST request to get ModeloMoto : {}", id);
         Optional<ModeloMotoDTO> modeloMotoDTO = modeloMotoService.findOne(id);
@@ -178,6 +185,7 @@ public class ModeloMotoResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.TIENDA + "\")")
     public ResponseEntity<Void> deleteModeloMoto(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete ModeloMoto : {}", id);
         modeloMotoService.delete(id);
