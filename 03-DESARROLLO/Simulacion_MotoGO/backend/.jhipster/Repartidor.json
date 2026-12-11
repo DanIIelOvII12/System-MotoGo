@@ -1,0 +1,70 @@
+{
+  "annotations": {
+    "changelogDate": "20231206134346"
+  },
+  "applications": ["MotoGO"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "numLicencia",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength", "required"],
+      "fieldValidateRulesMaxlength": "30"
+    },
+    {
+      "fieldName": "fechaExpedicionLicencia",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "fechaVencimientoLicencia",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "licenciaUrl",
+      "fieldType": "ImageBlob",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "fechaSolicitud",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "fechaAprobacion",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "estado",
+      "fieldType": "Estado",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "ACTIVO,INACTIVO"
+    },
+    {
+      "fieldName": "observacion",
+      "fieldType": "String"
+    }
+  ],
+  "name": "Repartidor",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "numeroDocumento",
+      "otherEntityName": "cliente",
+      "otherEntityRelationshipName": "repartidor",
+      "relationshipName": "cliente",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "vehiculo",
+      "otherEntityRelationshipName": "repartidor",
+      "relationshipName": "vehiculos",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

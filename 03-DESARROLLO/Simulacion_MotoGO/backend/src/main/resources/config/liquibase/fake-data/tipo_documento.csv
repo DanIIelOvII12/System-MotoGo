@@ -1,0 +1,11 @@
+id;nombre;abreviatura;estado
+1;Cédula de Ciudadanía;CC;ACTIVO
+2;Tarjeta de Identidad;TI;ACTIVO
+3;Cédula de Extranjería;CE;ACTIVO
+4;Número de Identificación Tributaria;NIT;ACTIVO
+5;Pasaporte;PAS;ACTIVO
+6;Permiso por Protección Temporal;PPT;ACTIVO
+7;Registro Civil de Nacimiento;RC;ACTIVO
+8;Permiso Especial de Permanencia;PEP;INACTIVO
+9;Documento Nacional de Identidad;DNI;ACTIVO
+10;Salvoconducto de Permanencia;SC;INACTIVO

@@ -1,0 +1,57 @@
+{
+  "annotations": {
+    "changelogDate": "20231206140246"
+  },
+  "applications": ["MotoGO"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "cantidad",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "precioUnitario",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "subtotal",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "fechaAgregado",
+      "fieldType": "LocalDate"
+    }
+  ],
+  "name": "CarritoDetalle",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "pedido",
+      "otherEntityRelationshipName": "carritoDetalle",
+      "relationshipName": "pedidos",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "tiendaProducto",
+      "otherEntityRelationshipName": "carritoDetalles",
+      "relationshipName": "tiendaProducto",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "carrito",
+      "otherEntityRelationshipName": "carritoDetalles",
+      "relationshipName": "carrito",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}
