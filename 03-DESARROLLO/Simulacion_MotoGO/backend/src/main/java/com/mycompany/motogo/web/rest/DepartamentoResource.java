@@ -1,6 +1,7 @@
 package com.mycompany.motogo.web.rest;
 
 import com.mycompany.motogo.repository.DepartamentoRepository;
+import com.mycompany.motogo.security.AuthoritiesConstants;
 import com.mycompany.motogo.service.DepartamentoService;
 import com.mycompany.motogo.service.dto.DepartamentoDTO;
 import com.mycompany.motogo.web.rest.errors.BadRequestAlertException;
@@ -18,6 +19,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -55,6 +57,7 @@ public class DepartamentoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<DepartamentoDTO> createDepartamento(@Valid @RequestBody DepartamentoDTO departamentoDTO)
         throws URISyntaxException {
         LOG.debug("REST request to save Departamento : {}", departamentoDTO);
@@ -78,6 +81,7 @@ public class DepartamentoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<DepartamentoDTO> updateDepartamento(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody DepartamentoDTO departamentoDTO
@@ -112,6 +116,7 @@ public class DepartamentoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<DepartamentoDTO> partialUpdateDepartamento(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody DepartamentoDTO departamentoDTO
@@ -143,6 +148,7 @@ public class DepartamentoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Departamentos in body.
      */
     @GetMapping("")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<List<DepartamentoDTO>> getAllDepartamentos(@org.springdoc.core.annotations.ParameterObject Pageable pageable) {
         LOG.debug("REST request to get a page of Departamentos");
         Page<DepartamentoDTO> page = departamentoService.findAll(pageable);
@@ -170,6 +176,7 @@ public class DepartamentoResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<Void> deleteDepartamento(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete Departamento : {}", id);
         departamentoService.delete(id);
