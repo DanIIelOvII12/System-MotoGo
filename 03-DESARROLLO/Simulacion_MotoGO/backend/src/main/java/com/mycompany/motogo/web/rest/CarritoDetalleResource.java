@@ -165,6 +165,7 @@ public class CarritoDetalleResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the carritoDetalleDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.USER + "\" , \"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<CarritoDetalleDTO> getCarritoDetalle(@PathVariable("id") Long id) {
         LOG.debug("REST request to get CarritoDetalle : {}", id);
         Optional<CarritoDetalleDTO> carritoDetalleDTO = carritoDetalleService.findOne(id);
@@ -178,6 +179,7 @@ public class CarritoDetalleResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.USER + "\" , \"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<Void> deleteCarritoDetalle(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete CarritoDetalle : {}", id);
         carritoDetalleService.delete(id);
