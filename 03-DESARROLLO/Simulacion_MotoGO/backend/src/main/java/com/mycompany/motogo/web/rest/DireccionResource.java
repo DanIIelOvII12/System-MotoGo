@@ -1,6 +1,7 @@
 package com.mycompany.motogo.web.rest;
 
 import com.mycompany.motogo.repository.DireccionRepository;
+import com.mycompany.motogo.security.AuthoritiesConstants;
 import com.mycompany.motogo.service.DireccionService;
 import com.mycompany.motogo.service.dto.DireccionDTO;
 import com.mycompany.motogo.web.rest.errors.BadRequestAlertException;
@@ -18,6 +19,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -55,6 +57,7 @@ public class DireccionResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.USER + "\")")
     public ResponseEntity<DireccionDTO> createDireccion(@Valid @RequestBody DireccionDTO direccionDTO) throws URISyntaxException {
         LOG.debug("REST request to save Direccion : {}", direccionDTO);
         if (direccionDTO.getId() != null) {
@@ -77,6 +80,7 @@ public class DireccionResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.USER + "\")")
     public ResponseEntity<DireccionDTO> updateDireccion(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody DireccionDTO direccionDTO
@@ -111,6 +115,7 @@ public class DireccionResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.USER + "\")")
     public ResponseEntity<DireccionDTO> partialUpdateDireccion(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody DireccionDTO direccionDTO
@@ -143,6 +148,7 @@ public class DireccionResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Direccions in body.
      */
     @GetMapping("")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<List<DireccionDTO>> getAllDireccions(
         @org.springdoc.core.annotations.ParameterObject Pageable pageable,
         @RequestParam(name = "eagerload", required = false, defaultValue = "true") boolean eagerload
@@ -165,6 +171,7 @@ public class DireccionResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the direccionDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<DireccionDTO> getDireccion(@PathVariable("id") Long id) {
         LOG.debug("REST request to get Direccion : {}", id);
         Optional<DireccionDTO> direccionDTO = direccionService.findOne(id);
@@ -178,6 +185,7 @@ public class DireccionResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\" , \"" + AuthoritiesConstants.USER + "\")")
     public ResponseEntity<Void> deleteDireccion(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete Direccion : {}", id);
         direccionService.delete(id);
