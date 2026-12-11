@@ -1,6 +1,7 @@
 package com.mycompany.motogo.web.rest;
 
 import com.mycompany.motogo.repository.CategoriaProductoRepository;
+import com.mycompany.motogo.security.AuthoritiesConstants;
 import com.mycompany.motogo.service.CategoriaProductoService;
 import com.mycompany.motogo.service.dto.CategoriaProductoDTO;
 import com.mycompany.motogo.web.rest.errors.BadRequestAlertException;
@@ -18,6 +19,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -58,6 +60,7 @@ public class CategoriaProductoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<CategoriaProductoDTO> createCategoriaProducto(@Valid @RequestBody CategoriaProductoDTO categoriaProductoDTO)
         throws URISyntaxException {
         LOG.debug("REST request to save CategoriaProducto : {}", categoriaProductoDTO);
@@ -81,6 +84,7 @@ public class CategoriaProductoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<CategoriaProductoDTO> updateCategoriaProducto(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody CategoriaProductoDTO categoriaProductoDTO
@@ -115,6 +119,7 @@ public class CategoriaProductoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<CategoriaProductoDTO> partialUpdateCategoriaProducto(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody CategoriaProductoDTO categoriaProductoDTO
@@ -146,6 +151,7 @@ public class CategoriaProductoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Categoria Productos in body.
      */
     @GetMapping("")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<List<CategoriaProductoDTO>> getAllCategoriaProductos(
         @org.springdoc.core.annotations.ParameterObject Pageable pageable
     ) {
@@ -162,6 +168,7 @@ public class CategoriaProductoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the categoriaProductoDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<CategoriaProductoDTO> getCategoriaProducto(@PathVariable("id") Long id) {
         LOG.debug("REST request to get CategoriaProducto : {}", id);
         Optional<CategoriaProductoDTO> categoriaProductoDTO = categoriaProductoService.findOne(id);
@@ -175,6 +182,7 @@ public class CategoriaProductoResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<Void> deleteCategoriaProducto(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete CategoriaProducto : {}", id);
         categoriaProductoService.delete(id);
