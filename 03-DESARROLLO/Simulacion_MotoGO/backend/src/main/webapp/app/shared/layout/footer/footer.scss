@@ -1,3 +1,140 @@
-.footer {
-  height: 50px;
+/* MotoGO Footer Styles */
+$footer-bg: #050507;
+$footer-surface: #0d0d10;
+$footer-border: rgba(255, 255, 255, 0.08);
+$footer-red: #dc2626;
+$footer-text: #ffffff;
+$footer-muted: #71717a;
+$footer-link: #9ca3af;
+
+.motogo-footer {
+  background-color: $footer-bg;
+  border-top: 1px solid $footer-border;
+  color: $footer-text;
+}
+
+.footer-brand-link {
+  text-decoration: none;
+}
+
+.footer-logo {
+  height: 30px;
+  width: auto;
+  object-fit: contain;
+}
+
+.footer-brand {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: $footer-text;
+
+  .footer-brand-accent {
+    color: $footer-red;
+  }
+}
+
+.footer-description {
+  color: $footer-muted;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  max-width: 19rem;
+  margin-bottom: 0;
+}
+
+.footer-socials {
+  .footer-social-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background-color: $footer-surface;
+    border: 1px solid $footer-border;
+    color: $footer-link;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+
+    &:hover,
+    &:focus {
+      color: $footer-text;
+      border-color: rgba(220, 38, 38, 0.6);
+      background-color: rgba(220, 38, 38, 0.12);
+    }
+  }
+}
+
+.footer-heading {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $footer-text;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 0;
+
+  a {
+    color: $footer-muted;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover,
+    &:focus {
+      color: $footer-text;
+    }
+  }
+}
+
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 0;
+  color: $footer-muted;
+  font-size: 0.9rem;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .contact-icon {
+    color: $footer-red;
+    font-size: 0.95rem;
+    line-height: 1;
+    width: 1rem;
+    text-align: center;
+  }
+}
+
+.footer-bottom {
+  border-top: 1px solid $footer-border;
+  font-size: 0.75rem;
+  color: $footer-muted;
+}
+
+.footer-legal-links {
+  a {
+    color: $footer-muted;
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    transition: color 0.2s ease;
+
+    &:hover,
+    &:focus {
+      color: $footer-text;
+    }
+  }
 }

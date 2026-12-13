@@ -40,14 +40,13 @@ const Header = (props: IHeaderProps) => {
   /* jhipster-needle-add-element-to-menu - JHipster will add new menu items here */
 
   return (
-    <div id="app-header">
-      {renderDevRibbon()}
-      <LoadingBar ref={loadingBarRef} className="loading-bar" color="#009cd8" />
-      <Navbar data-cy="navbar" data-bs-theme="dark" expand="md" fixed="top" className="bg-primary" collapseOnSelect>
+    <div id="app-header" className="motogo-header">
+      <LoadingBar ref={loadingBarRef} className="loading-bar" color="#dc2626" />
+      <Navbar data-cy="navbar" data-bs-theme="dark" expand="md" fixed="top" className="motogo-navbar" collapseOnSelect>
         <Navbar.Toggle aria-controls="header-tabs" aria-label="Menu" />
         <Brand />
         <Navbar.Collapse id="header-tabs">
-          <Nav className="ms-auto">
+          <Nav className="ms-auto align-items-center gap-2">
             <Home />
             {props.isAuthenticated && <EntitiesMenu />}
             {props.isAuthenticated && props.isAdmin && <AdminMenu showOpenAPI={props.isOpenAPIEnabled} />}

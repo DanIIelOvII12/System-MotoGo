@@ -1,27 +1,25 @@
-$header-color: #fff;
-$header-color-secondary: #bbb;
-$header-color-hover: darken($header-color, 20%);
+$motogo-bg: #08080a;
+$motogo-border: rgba(255, 255, 255, 0.08);
+$motogo-red: #dc2626;
+$motogo-red-hover: #b91c1c;
+$header-color: #ffffff;
+$header-color-secondary: #9ca3af;
 
 /* ==========================================================================
 Development Ribbon
 ========================================================================== */
 .ribbon {
-  background-color: rgba(170, 0, 0, 0.5);
+  background-color: rgba(170, 0, 0, 0.7);
   left: -3.5em;
-  -moz-transform: rotate(-45deg);
-  -ms-transform: rotate(-45deg);
-  -o-transform: rotate(-45deg);
-  -webkit-transform: rotate(-45deg);
   transform: rotate(-45deg);
   overflow: hidden;
   position: absolute;
   top: 40px;
   white-space: nowrap;
   width: 15em;
-  // Above the fixed navbar (1030) but below the toast notifications (9999).
   z-index: 9000;
   pointer-events: none;
-  opacity: 0.75;
+  opacity: 0.85;
   a {
     color: #fff;
     display: block;
@@ -38,19 +36,37 @@ Development Ribbon
 /* ==========================================================================
 Navbar styles
 ========================================================================== */
+.motogo-navbar {
+  background-color: $motogo-bg !important;
+  border-bottom: 1px solid $motogo-border;
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
+}
+
 .navbar-brand {
   overflow: hidden;
 }
 
-.jh-navbar .navbar-nav .nav-link {
-  padding-right: 0;
-  padding-left: 0;
+.jh-navbar .navbar-nav .nav-link,
+.motogo-navbar .navbar-nav .nav-link {
+  color: #ffffff !important;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  padding: 0.45rem 0.75rem;
+  transition: color 0.2s ease;
+
+  &:hover,
+  &:focus {
+    color: $motogo-red !important;
+  }
 }
 
 .navbar-version {
   font-size: 0.65em;
   color: $header-color-secondary;
-  padding: 0 0 0 10px;
+  padding: 0 0 0 8px;
 }
 
 .brand-logo {
@@ -58,21 +74,32 @@ Navbar styles
     text-decoration: none;
   }
   .brand-icon {
-    height: 35px;
+    height: 34px;
     width: auto;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
     img {
-      width: 45px;
+      height: 34px;
+      width: auto;
+      object-fit: contain;
     }
   }
 }
 
 .brand-title {
-  font-size: 1.25rem;
-  margin-left: 0.25rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  margin-left: 0.45rem;
   color: $header-color;
+  text-transform: uppercase;
+
+  .brand-title-accent {
+    color: $motogo-red;
+  }
+
   &:hover {
-    color: $header-color-hover;
+    color: $header-color;
     text-decoration: none;
   }
 }

@@ -1,10 +1,213 @@
-/* ==========================================================================
-Main page styles
-========================================================================== */
-.hipster {
+/* MotoGO Home Page Styles */
+$home-bg: #08080a;
+$home-surface: #121216;
+$home-surface-alt: #0c0c0f;
+$home-border: rgba(255, 255, 255, 0.08);
+$home-red: #dc2626;
+$home-red-hover: #b91c1c;
+$home-text: #ffffff;
+$home-muted: #a1a1aa;
+
+.motogo-home {
+  background-color: $home-bg;
+  color: $home-text;
+  padding-top: 2rem;
+}
+
+.motogo-badge {
   display: inline-block;
-  width: 100%;
-  height: 497px;
-  background: url('/content/images/jhipster_family_member_3.svg') no-repeat center top;
-  background-size: contain;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f87171;
+  background-color: rgba(220, 38, 38, 0.14);
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+}
+
+.motogo-hero-title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: $home-text;
+  text-transform: uppercase;
+
+  span {
+    color: $home-red;
+    display: block;
+  }
+}
+
+.motogo-hero-subtitle {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: $home-muted;
+}
+
+.motogo-btn-primary {
+  background-color: $home-red;
+  border-color: $home-red;
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.75rem 1.75rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+
+  &:hover,
+  &:focus,
+  &:active {
+    background-color: $home-red-hover !important;
+    border-color: $home-red-hover !important;
+    color: #ffffff !important;
+  }
+}
+
+.motogo-btn-secondary {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 0.75rem 1.75rem;
+  border-radius: 0.5rem;
+  background-color: transparent;
+
+  &:hover,
+  &:focus {
+    background-color: rgba(255, 255, 255, 0.07);
+    border-color: #ffffff;
+    color: #ffffff;
+  }
+}
+
+.motogo-alert-success {
+  background-color: rgba(22, 163, 74, 0.15);
+  border-color: rgba(34, 197, 94, 0.4);
+  color: #dcfce7;
+}
+
+/* Grilla de métricas */
+.motogo-metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  background-color: $home-surface;
+  border: 1px solid $home-border;
+  border-radius: 1rem;
+  padding: 2rem;
+}
+
+.motogo-metric-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.metric-number {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: $home-red;
+  margin-top: 0.25rem;
+}
+
+/* Secciones del home */
+.motogo-trust-section {
+  background-color: $home-surface-alt;
+  border-top: 1px solid $home-border;
+  margin-top: 3rem;
+}
+
+.motogo-categories-section {
+  background-color: $home-bg;
+  border-top: 1px solid $home-border;
+}
+
+.motogo-cta-section {
+  background-color: $home-surface-alt;
+  border-top: 1px solid $home-border;
+}
+
+.motogo-section-title {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: $home-text;
+  text-transform: uppercase;
+}
+
+.motogo-section-subtitle {
+  color: $home-muted;
+  font-size: 1rem;
+}
+
+.motogo-trust-card,
+.motogo-category-card {
+  position: relative;
+  background-color: $home-surface;
+  border: 1px solid $home-border;
+  border-radius: 1rem;
+  padding: 2rem 1.5rem;
+  height: 100%;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    border-color: rgba(220, 38, 38, 0.5);
+    transform: translateY(-4px);
+  }
+
+  .trust-number {
+    position: absolute;
+    top: 1rem;
+    right: 1.25rem;
+    font-size: 2rem;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.06);
+    line-height: 1;
+  }
+
+  .trust-icon-box,
+  .category-icon {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .trust-title,
+  .category-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: $home-text;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  .trust-text,
+  .category-text {
+    font-size: 0.95rem;
+    color: $home-muted;
+    line-height: 1.5;
+    margin: 0;
+  }
+}
+
+.motogo-cta-box {
+  background-color: $home-surface;
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  border-radius: 1rem;
+  padding: 2rem;
+}
+
+.motogo-cta-title {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: $home-text;
 }
