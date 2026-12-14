@@ -1,0 +1,51 @@
+{
+  "annotations": {
+    "changelogDate": "20231206135046"
+  },
+  "applications": ["MotoGO"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "nombre",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength", "required"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "descripcion",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "255"
+    },
+    {
+      "fieldName": "estado",
+      "fieldType": "Estado",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "ACTIVO,INACTIVO"
+    },
+    {
+      "fieldName": "fechaCreacion",
+      "fieldType": "LocalDate"
+    }
+  ],
+  "name": "CategoriaProducto",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "tiendaCategoria",
+      "otherEntityRelationshipName": "categoriaProducto",
+      "relationshipName": "tiendaCategorias",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "categoriaEspecifica",
+      "otherEntityRelationshipName": "categoriaProducto",
+      "relationshipName": "categoriaEspecificas",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

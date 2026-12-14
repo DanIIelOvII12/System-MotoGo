@@ -1,0 +1,5 @@
+id;numero_documento;nombres;apellidos;telefono;foto_perfil;foto_perfil_content_type;activo;user_id;tipo_documento_id
+1;1024589632;Andrés Felipe;Gómez Ramírez;3104589210;../fake-data/blob/hipster.png;image/png;true;1;1
+2;1018456987;Laura Valentina;Rodríguez Castro;3147852369;../fake-data/blob/hipster.png;image/png;true;2;2
+3;1032478512;Carlos Alberto;Martínez López;3165239874;../fake-data/blob/hipster.png;image/png;true;3;3
+4;52896321;Diana Carolina;Fernández Ortiz;3209874561;../fake-data/blob/hipster.png;image/png;true;4;4

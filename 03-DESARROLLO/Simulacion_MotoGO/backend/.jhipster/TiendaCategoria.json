@@ -1,0 +1,30 @@
+{
+  "annotations": {
+    "changelogDate": "20231206135446"
+  },
+  "applications": ["MotoGO"],
+  "dto": "mapstruct",
+  "fields": [],
+  "name": "TiendaCategoria",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "tienda",
+      "otherEntityRelationshipName": "tiendaCategorias",
+      "relationshipName": "tienda",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "categoriaProducto",
+      "otherEntityRelationshipName": "tiendaCategorias",
+      "relationshipName": "categoriaProducto",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

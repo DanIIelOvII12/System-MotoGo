@@ -1,0 +1,37 @@
+{
+  "annotations": {
+    "changelogDate": "20231206140346"
+  },
+  "applications": ["MotoGO"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "nombreCiudad",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength", "required"],
+      "fieldValidateRulesMaxlength": "100"
+    }
+  ],
+  "name": "Ciudad",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "direccion",
+      "otherEntityRelationshipName": "ciudad",
+      "relationshipName": "direcciones",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityField": "nombreDepartamento",
+      "otherEntityName": "departamento",
+      "otherEntityRelationshipName": "ciudades",
+      "relationshipName": "departamento",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

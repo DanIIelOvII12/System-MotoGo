@@ -1,0 +1,11 @@
+id;nombre;descripcion;activo;categoria_producto_id
+1;Pastillas de Freno;Pastillas sinterizadas y semi-metálicas delanteras y traseras (Categoría: Frenos y Transmisión);true;1
+2;Kits de Arrastre;Conjuntos completos de piñón, catalina y cadena reforzada (Categoría: Frenos y Transmisión);true;1
+3;Filtros de Aire;Elementos filtrantes de alto flujo y papel plisado OEM (Categoría: Motor, Filtración y Lubricantes);true;2
+4;Baterías de Gel;Baterías selladas libres de mantenimiento 12V (Categoría: Sistema Eléctrico e Iluminación);true;3
+5;Llantas Sellomatic;Llantas radiales y convencionales sin cámara (Categoría: Llantas, Guayas y Controles);true;4
+6;Guayas de Clutch;Cables de embrague reforzados con funda interna antifricción (Categoría: Llantas, Guayas y Controles);true;4
+7;Bujías Iridium;Bujías de alto desempeño con electrodo fino de iridio (Categoría: Sistema Eléctrico e Iluminación);true;3
+8;Bombillos LED Farola;Bombillos H4 y HS1 de alta proyección lumínica (Categoría: Sistema Eléctrico e Iluminación);true;3
+9;Aceites 4T Sintéticos;Lubricantes 100% sintéticos para motores de cuatro tiempos (Categoría: Motor, Filtración y Lubricantes);true;2
+10;Kits de Cilindro;Cilindros estándar con pistón, anillos, pasador y empaques (Categoría: Motor, Filtración y Lubricantes);true;2

@@ -1,0 +1,11 @@
+id;nom_vehiculo;activo
+1;Carro / Urbana (125cc - 160cc);true
+2;Motocicleta Trabajo / Utilitaria (100cc - 125cc);true
+3;Motocicleta Naked / Calle;true
+4;Motocicleta Street;true
+5;Motocicleta Custom / Clásica;true
+6;Motocicleta Deportiva / Media Cilindrada;false
+7;Motocicleta Semiautomática / Moped;true
+8;Scooter / Automática;true
+9;Motocicleta Doble Propósito / Enduro;true
+10;Motocicleta Todo Terreno;true

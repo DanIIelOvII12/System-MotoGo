@@ -1,0 +1,35 @@
+{
+  "annotations": {
+    "changelogDate": "20231206140146"
+  },
+  "applications": ["MotoGO"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "fechaActualizacion",
+      "fieldType": "LocalDate"
+    }
+  ],
+  "name": "Carrito",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "numeroDocumento",
+      "otherEntityName": "cliente",
+      "otherEntityRelationshipName": "carrito",
+      "relationshipName": "cliente",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "carritoDetalle",
+      "otherEntityRelationshipName": "carrito",
+      "relationshipName": "carritoDetalles",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

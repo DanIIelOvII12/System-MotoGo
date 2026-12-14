@@ -1,0 +1,110 @@
+$motogo-bg: #08080a;
+$motogo-border: rgba(255, 255, 255, 0.08);
+$motogo-red: #dc2626;
+$motogo-red-hover: #b91c1c;
+$header-color: #ffffff;
+$header-color-secondary: #9ca3af;
+
+/* ==========================================================================
+Development Ribbon
+========================================================================== */
+.ribbon {
+  background-color: rgba(170, 0, 0, 0.7);
+  left: -3.5em;
+  transform: rotate(-45deg);
+  overflow: hidden;
+  position: absolute;
+  top: 40px;
+  white-space: nowrap;
+  width: 15em;
+  z-index: 9000;
+  pointer-events: none;
+  opacity: 0.85;
+  a {
+    color: #fff;
+    display: block;
+    font-weight: 400;
+    margin: 1px 0;
+    padding: 10px 50px;
+    text-align: center;
+    text-decoration: none;
+    text-shadow: 0 0 5px #444;
+    pointer-events: none;
+  }
+}
+
+/* ==========================================================================
+Navbar styles
+========================================================================== */
+.motogo-navbar {
+  background-color: $motogo-bg !important;
+  border-bottom: 1px solid $motogo-border;
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
+}
+
+.navbar-brand {
+  overflow: hidden;
+}
+
+.jh-navbar .navbar-nav .nav-link,
+.motogo-navbar .navbar-nav .nav-link {
+  color: #ffffff !important;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  padding: 0.45rem 0.75rem;
+  transition: color 0.2s ease;
+
+  &:hover,
+  &:focus {
+    color: $motogo-red !important;
+  }
+}
+
+.navbar-version {
+  font-size: 0.65em;
+  color: $header-color-secondary;
+  padding: 0 0 0 8px;
+}
+
+.brand-logo {
+  &:hover {
+    text-decoration: none;
+  }
+  .brand-icon {
+    height: 34px;
+    width: auto;
+    display: inline-flex;
+    align-items: center;
+    img {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+    }
+  }
+}
+
+.brand-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  margin-left: 0.45rem;
+  color: $header-color;
+  text-transform: uppercase;
+
+  .brand-title-accent {
+    color: $motogo-red;
+  }
+
+  &:hover {
+    color: $header-color;
+    text-decoration: none;
+  }
+}
+
+.loading-bar {
+  height: 3px;
+  z-index: 1031;
+}

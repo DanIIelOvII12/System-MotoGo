@@ -1,0 +1,28 @@
+{
+  "annotations": {
+    "changelogDate": "20231206135746"
+  },
+  "applications": ["MotoGO"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "nombre",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength", "required"],
+      "fieldValidateRulesMaxlength": "100"
+    }
+  ],
+  "name": "MetodoPago",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "pago",
+      "otherEntityRelationshipName": "metodoPago",
+      "relationshipName": "pagos",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

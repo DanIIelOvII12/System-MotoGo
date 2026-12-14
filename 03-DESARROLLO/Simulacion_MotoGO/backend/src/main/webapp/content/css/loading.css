@@ -1,0 +1,125 @@
+/* Loader Pacman con estilo MotoGO */
+.app-loading {
+  background-color: #08080a;
+  color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.motogo-pacman-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+@keyframes lds-pacman-1 {
+  0% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-45deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes lds-pacman-2 {
+  0% {
+    transform: rotate(180deg);
+  }
+  50% {
+    transform: rotate(225deg);
+  }
+  100% {
+    transform: rotate(180deg);
+  }
+}
+
+@keyframes lds-pacman-3 {
+  0% {
+    transform: translate(190px, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(70px, 0);
+    opacity: 1;
+  }
+}
+
+.lds-pacman {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  transform: translate(-35px, 0);
+}
+
+.lds-pacman > div:nth-child(1) > div {
+  left: 20px;
+  top: 20px;
+  transform: translate(80px, 0);
+}
+
+.lds-pacman > div:nth-child(1) > div:nth-child(1) {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  box-shadow: 0 4px 0 0 #dc2626;
+  animation: lds-pacman-1 0.8s linear infinite;
+  transform-origin: 60px 60px;
+}
+
+.lds-pacman > div:nth-child(1) > div:nth-child(2) {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  box-shadow: 0 4px 0 0 #dc2626;
+  animation: lds-pacman-2 0.8s linear infinite;
+  transform-origin: 60px 60px;
+}
+
+.lds-pacman > div:nth-child(2) {
+  transform: translate(-15px, 0);
+}
+
+.lds-pacman > div:nth-child(2) > div {
+  position: absolute;
+  top: 92px;
+  left: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #e4e4e7;
+  animation: lds-pacman-3 0.8s linear infinite;
+}
+
+.lds-pacman > div:nth-child(2) > div:nth-child(1) {
+  animation-delay: -0.53s;
+}
+
+.lds-pacman > div:nth-child(2) > div:nth-child(2) {
+  animation-delay: -0.26s;
+}
+
+.lds-pacman > div:nth-child(2) > div:nth-child(3) {
+  animation-delay: 0s;
+}
+
+.motogo-loader-text {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e4e4e7;
+}
+
+.motogo-loader-text span {
+  color: #dc2626;
+}

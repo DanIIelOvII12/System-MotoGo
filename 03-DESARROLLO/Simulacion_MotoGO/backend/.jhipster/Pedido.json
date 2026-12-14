@@ -1,0 +1,67 @@
+{
+  "annotations": {
+    "changelogDate": "20231206135546"
+  },
+  "applications": ["MotoGO"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "fechaRegistro",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "estado",
+      "fieldType": "Estado",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "ACTIVO,INACTIVO"
+    }
+  ],
+  "name": "Pedido",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "factura",
+      "otherEntityRelationshipName": "pedido",
+      "relationshipName": "factura",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "pago",
+      "otherEntityRelationshipName": "pedido",
+      "relationshipName": "pago",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityField": "numeroDocumento",
+      "otherEntityName": "cliente",
+      "otherEntityRelationshipName": "pedidos",
+      "relationshipName": "cliente",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "direccion",
+      "otherEntityName": "direccion",
+      "otherEntityRelationshipName": "pedidos",
+      "relationshipName": "direccion",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "subtotal",
+      "otherEntityName": "carritoDetalle",
+      "otherEntityRelationshipName": "pedidos",
+      "relationshipName": "carritoDetalle",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

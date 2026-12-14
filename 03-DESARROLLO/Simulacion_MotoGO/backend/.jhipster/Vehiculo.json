@@ -1,0 +1,83 @@
+{
+  "annotations": {
+    "changelogDate": "20231206135946"
+  },
+  "applications": ["MotoGO"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "placa",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength", "required"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "marca",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength", "required"],
+      "fieldValidateRulesMaxlength": "50"
+    },
+    {
+      "fieldName": "modelo",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength", "required"],
+      "fieldValidateRulesMaxlength": "50"
+    },
+    {
+      "fieldName": "color",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength", "required"],
+      "fieldValidateRulesMaxlength": "30"
+    },
+    {
+      "fieldName": "anio",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "tarjetaPropiedadUrl",
+      "fieldType": "ImageBlob",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "soatVencimiento",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "mecanicoVencimiento",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "activo",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "fechaRegistro",
+      "fieldType": "LocalDate"
+    }
+  ],
+  "name": "Vehiculo",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "numLicencia",
+      "otherEntityName": "repartidor",
+      "otherEntityRelationshipName": "vehiculos",
+      "relationshipName": "repartidor",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "nomVehiculo",
+      "otherEntityName": "tipoVehiculo",
+      "otherEntityRelationshipName": "vehiculos",
+      "relationshipName": "tipoVehiculo",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

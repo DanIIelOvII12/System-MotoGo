@@ -1,0 +1,11 @@
+id;referencia_pago;valor_pagado;fecha_pago;estado_pago;observaciones;pedido_id;metodo_pago_id
+1;PAY-MG-20261125-001;61550.00;2026-11-25;REEMBOLSADO;Reembolso aprobado por solicitud de cambio de referencia de pastillas;1;1
+2;PSE-894512367-002;158750.00;2026-11-26;APROBADO;Pago confirmado vía PSE por kit de arrastre completo;2;2
+3;NEQ-741258963-003;52220.00;2026-11-27;CANCELADO;Transacción cancelada por el usuario antes de confirmar en Nequi;3;3
+4;PAY-MG-20261128-004;114910.00;2026-11-28;PENDIENTE;Esperando confirmación de pago en punto Efecty;4;4
+5;TC-451298745-005;232150.00;2026-11-29;RECHAZADO;Tarjeta de crédito rechazada por fondos insuficientes;5;5
+6;PSE-963258741-006;81780.00;2026-11-30;PENDIENTE;Validación bancaria en proceso por transferencia PSE;6;6
+7;EFE-CONTRA-007;34560.00;2026-12-01;APROBADO;Pago en efectivo contra entrega recibido por el repartidor;7;7
+8;DAV-321654987-008;176600.00;2026-12-02;REEMBOLSADO;Devolución procesada a cuenta Daviplata por garantía;8;8
+9;TD-587412369-009;45080.00;2026-12-04;RECHAZADO;Transacción declinada por bloqueo preventivo del banco emisor;9;9
+10;PAY-MG-20261205-010;264900.00;2026-12-05;APROBADO;Pago acreditado exitosamente por kit cilindro y pistón;10;10

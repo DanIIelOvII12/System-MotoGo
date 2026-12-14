@@ -1,0 +1,11 @@
+id;nombre;descripcion;estado;fecha_creacion
+1;Frenos y Transmisión;Componentes del sistema de frenado, kits de arrastre, cadenas y piñones;ACTIVO;2026-10-10
+2;Motor, Filtración y Lubricantes;Partes internas de motor, filtros de aire y aceites para motocicletas 4T;ACTIVO;2026-10-10
+3;Sistema Eléctrico e Iluminación;Baterías, bujías de encendido, reguladores y bombillos LED;ACTIVO;2026-10-11
+4;Llantas, Guayas y Controles;Llantas sellomatic, neumáticos, cables de embrague, acelerador y frenos;ACTIVO;2026-10-11
+5;Accesorios y Protección;Cascos certificados, guantes, impermeables y sliders de defensa;ACTIVO;2026-10-12
+6;Suspensión y Dirección;Telescopios, amortiguadores traseros, cunas de dirección y rodamientos;ACTIVO;2026-10-12
+7;Carrocería y Plásticos;Guardabarros, tapas laterales, carenajes y sillines;ACTIVO;2026-10-13
+8;Escape y Exostos;Curvas de escape, silenciadores, empaques de exosto y protectores térmicos;INACTIVO;2026-10-13
+9;Herramientas y Mantenimiento;Kits de despinche, tensores de cadena y limpiadores especializados;ACTIVO;2026-10-14
+10;Equipaje y Touring;Maleteros rígidos, parrillas de carga y alforjas impermeables;INACTIVO;2026-10-14

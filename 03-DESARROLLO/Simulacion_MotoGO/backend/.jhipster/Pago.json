@@ -1,0 +1,59 @@
+{
+  "annotations": {
+    "changelogDate": "20231206135846"
+  },
+  "applications": ["MotoGO"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "referenciaPago",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength", "required"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "valorPagado",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "fechaPago",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "estadoPago",
+      "fieldType": "EstadoPAGO",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "APROBADO,PENDIENTE,RECHAZADO,CANCELADO,REEMBOLSADO"
+    },
+    {
+      "fieldName": "observaciones",
+      "fieldType": "String"
+    }
+  ],
+  "name": "Pago",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "estado",
+      "otherEntityName": "pedido",
+      "otherEntityRelationshipName": "pago",
+      "relationshipName": "pedido",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "nombre",
+      "otherEntityName": "metodoPago",
+      "otherEntityRelationshipName": "pagos",
+      "relationshipName": "metodoPago",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

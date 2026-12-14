@@ -1,0 +1,68 @@
+{
+  "annotations": {
+    "changelogDate": "20231206134846"
+  },
+  "applications": ["MotoGO"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "precio",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "stock",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "garantiaDias",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "estado",
+      "fieldType": "Estado",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "ACTIVO,INACTIVO"
+    },
+    {
+      "fieldName": "fechaPublicacion",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "fechaActualizacion",
+      "fieldType": "LocalDate"
+    }
+  ],
+  "name": "TiendaProducto",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "carritoDetalle",
+      "otherEntityRelationshipName": "tiendaProducto",
+      "relationshipName": "carritoDetalles",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityField": "nomTienda",
+      "otherEntityName": "tienda",
+      "otherEntityRelationshipName": "tiendaProductos",
+      "relationshipName": "tienda",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "nombre",
+      "otherEntityName": "producto",
+      "otherEntityRelationshipName": "tiendaProductos",
+      "relationshipName": "producto",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

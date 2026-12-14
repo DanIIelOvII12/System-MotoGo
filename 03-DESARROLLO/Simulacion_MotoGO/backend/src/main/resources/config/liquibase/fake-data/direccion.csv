@@ -1,0 +1,11 @@
+id;tipo_lugar;direccion;barrio;codigo_postal;info;fecha_registro;cliente_id;ciudad_id
+1;Casa;Calle 142 # 18-35;Cedritos;110121;Casa esquinera de dos pisos con reja blanca (Andrés Gómez);2026-11-10;1;4
+2;Apartamento;Carrera 43A # 14-50;El Poblado;050021;Torre 2 Apto 604 dejar paquete en portería (Laura Rodríguez);2026-11-12;2;2
+3;Taller;Calle 15 # 9-24;San Nicolás;760044;Taller de motos frente al parque principal (Carlos Martínez);2026-11-14;3;3
+4;Oficina;Avenida Calle 26 # 69-76;Ciudad Salitre;111071;Edificio Elemento Torre 1 Piso 4 (Diana Fernández);2026-11-15;4;4
+5;Local;Carrera 46 # 53-18;Boston;080002;Local comercial con aviso verde en la esquina;2026-11-17;1;5
+6;Casa;Carrera 27 # 36-42;Mejoras Públicas;680002;Timbrar en el segundo piso puerta negra;2026-11-19;2;6
+7;Apartamento;Avenida Circunvalar # 12-40;Álamos;660003;Conjunto Residencial Los Pinos Bloque B Apto 302;2026-11-21;3;7
+8;Taller;Avenida Boyacá # 64-15;Normandía;111061;Serviteca y taller autorizado entrar por el portón gris;2026-11-23;4;4
+9;Casa;Calle 22 # 8-19;Centro;500001;Casa fachada ladrillo a la vista;2026-11-25;1;9
+10;Local;Avenida Pedro de Heredia # 34-10;Pie de la Popa;130001;Bodega de repuestos portón azul;2026-11-27;2;10

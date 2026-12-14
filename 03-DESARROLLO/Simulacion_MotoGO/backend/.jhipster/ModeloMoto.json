@@ -1,0 +1,42 @@
+{
+  "annotations": {
+    "changelogDate": "20231206135246"
+  },
+  "applications": ["MotoGO"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "nombreModelo",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength", "required"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "cilindraje",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "ModeloMoto",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "compatibilidadProducto",
+      "otherEntityRelationshipName": "modeloMoto",
+      "relationshipName": "compatibilidadProductos",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityField": "nombre",
+      "otherEntityName": "marcaMoto",
+      "otherEntityRelationshipName": "modeloMotos",
+      "relationshipName": "marcaMoto",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

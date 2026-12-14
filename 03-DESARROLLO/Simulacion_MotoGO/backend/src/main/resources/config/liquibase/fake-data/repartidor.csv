@@ -1,0 +1,5 @@
+id;num_licencia;fecha_expedicion_licencia;fecha_vencimiento_licencia;licencia_url;licencia_url_content_type;fecha_solicitud;fecha_aprobacion;estado;observacion;cliente_id
+1;1024589632;2021-04-15;2031-04-15;../fake-data/blob/hipster.png;image/png;2026-11-01;2026-11-02;ACTIVO;Andrés Gómez - Licencia A2 verificada para entregas en Bogotá;1
+2;1018456987;2020-08-20;2030-08-20;../fake-data/blob/hipster.png;image/png;2026-11-03;2026-11-04;ACTIVO;Laura Rodríguez - Licencia A2 aprobada zona El Poblado Medellín;2
+3;1032478512;2022-01-12;2032-01-12;../fake-data/blob/hipster.png;image/png;2026-11-05;2026-11-06;ACTIVO;Carlos Martínez - Documentación al día para cobertura en Cali;3
+4;52896321;2019-11-30;2029-11-30;../fake-data/blob/hipster.png;image/png;2026-11-08;2026-11-09;INACTIVO;Diana Fernández - Inactiva temporalmente por mantenimiento preventivo;4
