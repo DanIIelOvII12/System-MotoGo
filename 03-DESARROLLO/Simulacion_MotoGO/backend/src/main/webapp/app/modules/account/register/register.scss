@@ -1,0 +1,202 @@
+.motogo-register-wrapper {
+  min-height: calc(100vh - 60px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.25rem 1rem;
+  background-color: #121212;
+}
+
+.motogo-register-card {
+  width: 100%;
+  max-width: 470px;
+  background-color: #ffffff;
+  color: #111827;
+  border-radius: 18px;
+  padding: 2.25rem 2.5rem 2.5rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.motogo-register-header {
+  text-align: center;
+  margin-bottom: 1.75rem;
+
+  .motogo-register-logo {
+    max-height: 58px;
+    width: auto;
+    margin-bottom: 0.85rem;
+    display: inline-block;
+  }
+
+  .motogo-register-title {
+    margin: 0;
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    color: #0f172a;
+    text-transform: uppercase;
+  }
+
+  .motogo-register-subtitle {
+    margin: 0.4rem 0 0;
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: #6b7280;
+  }
+}
+
+.motogo-reg-field {
+  margin-bottom: 1.15rem;
+
+  label,
+  .form-label {
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 0.45rem;
+  }
+
+  .motogo-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .motogo-input-icon {
+    position: absolute;
+    left: 0.95rem;
+    color: #9ca3af;
+    font-size: 1rem;
+    pointer-events: none;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  input.form-control,
+  .form-control {
+    width: 100%;
+    height: 46px;
+    padding: 0.65rem 0.95rem 0.65rem 2.65rem;
+    font-size: 0.95rem;
+    color: #111827;
+    background-color: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+
+    &::placeholder {
+      color: #9ca3af;
+      font-size: 0.92rem;
+    }
+
+    &:focus {
+      background-color: #ffffff;
+      border-color: #d50000;
+      box-shadow: 0 0 0 3px rgba(213, 0, 0, 0.12);
+      outline: none;
+    }
+
+    &.is-invalid {
+      border-color: #dc2626;
+      background-color: #fef2f2;
+    }
+  }
+
+  .invalid-feedback {
+    display: block;
+    color: #dc2626;
+    font-size: 0.82rem;
+    margin-top: 0.35rem;
+    font-weight: 500;
+  }
+}
+
+.motogo-terms-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: 0.95rem 0 1.45rem;
+  font-size: 0.9rem;
+  color: #374151;
+
+  input[type='checkbox'] {
+    width: 17px;
+    height: 17px;
+    margin-top: 0.15rem;
+    accent-color: #d50000;
+    border-radius: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  label {
+    margin: 0;
+    cursor: pointer;
+    line-height: 1.35;
+  }
+
+  a,
+  .motogo-terms-link {
+    color: #d50000;
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.motogo-reg-btn-submit {
+  width: 100%;
+  height: 48px;
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: #d50000;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.05s ease;
+
+  &:hover:not(:disabled) {
+    background-color: #b80000;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.995);
+  }
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+}
+
+.motogo-reg-footer {
+  text-align: center;
+  margin-top: 1.35rem;
+  font-size: 0.92rem;
+  color: #4b5563;
+
+  a {
+    color: #d50000;
+    font-weight: 700;
+    text-decoration: none;
+    margin-left: 0.25rem;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .motogo-register-card {
+    padding: 1.75rem 1.35rem;
+    border-radius: 14px;
+  }
+}
